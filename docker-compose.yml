@@ -1,0 +1,13 @@
+version: '3'
+services:
+  n8n:
+    image: n8nio/n8n
+    container_name: n8n
+    ports:
+      - "${N8N_PORT}:5678"
+    environment:
+      - N8N_EDITOR_BASE_URL=http://localhost:${N8N_PORT}
+      - WEBHOOK_URL=http://localhost:${N8N_PORT}
+    volumes:
+      - ${N8N_DATA_PATH}:/home/node/.n8n
+    restart: unless-stopped
